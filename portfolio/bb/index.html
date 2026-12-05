@@ -36,7 +36,13 @@
     <button class="hamburger" id="hamburger" onclick="toggleNav()" aria-label="Menu" aria-expanded="false">☰</button>
   </div>
 </nav>
-<div class="breadcrumb" style="max-width:1400px;margin:0 auto;padding:100px 40px 0 40px;font-size:13px;color:#777"><a href="../../index.html" style="text-decoration:underline;color:#777">Home</a> / <a href="../../index.html#projects" style="text-decoration:underline;color:#777">Portfolio</a> / <span style="color:#999">Blockbuster</span></div>
+<div class="breadcrumb" style="max-width:1400px;margin:0 auto;padding:100px 40px 0 40px;font-size:13px;color:#777;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+  <span><a href="../../index.html" style="text-decoration:underline;color:#777">Home</a> / <a href="../../index.html#projects" style="text-decoration:underline;color:#777">Portfolio</a> / <span style="color:#999">Blockbuster</span></span>
+  <button class="resource-btn resource-btn-sm" type="button" id="bbPresentationBtn" aria-haspopup="dialog" aria-controls="bbPresentationModal">
+    <span class="lang-en">Open presentation &amp; prototypes</span><span class="lang-it">Apri presentazione e prototipi</span>
+    <span class="resource-btn-arrow" aria-hidden="true">↗</span>
+  </button>
+</div>
 <section class="project-page" id="main-content" role="main">
   <div class="project-grid project-grid-4">
     <img src="Splashpage.webp" alt="Blockbuster app, splash page" width="375" height="812" loading="eager" fetchpriority="high">
@@ -66,6 +72,31 @@
   </div>
 </section>
 
+<div class="resource-modal" id="bbPresentationModal" hidden>
+  <div class="resource-modal-panel" role="dialog" aria-modal="true" aria-labelledby="bbPresentationTitle">
+    <div class="resource-modal-head">
+      <div>
+        <div class="resource-modal-kicker">Blockbuster / UX/UI</div>
+        <h2 class="resource-modal-title" id="bbPresentationTitle"><span class="lang-en">Presentation &amp; prototypes</span><span class="lang-it">Presentazione e prototipi</span></h2>
+      </div>
+      <button class="resource-modal-close" type="button" data-modal-close aria-label="Chiudi / Close">×</button>
+    </div>
+    <div class="resource-modal-body">
+      <div class="resource-pdf">
+        <iframe data-src="Blockbuster%20presentazione.pdf#page=1&amp;view=FitH" title="Blockbuster, presentazione PDF" loading="lazy"></iframe>
+        <p class="resource-pdf-note"><span class="lang-en">If the PDF doesn't load, use the “Open PDF” link.</span><span class="lang-it">Se il PDF non si carica, usa il link “Apri il PDF”.</span></p>
+      </div>
+      <aside class="resource-links">
+        <p class="resource-links-label"><span class="lang-en">Figma prototypes</span><span class="lang-it">Prototipi Figma</span></p>
+        <a href="https://www.figma.com/proto/zPWgiGrjQFfm3LKSHLlKtM/Blockbuster?page-id=0%3A1&amp;type=design&amp;node-id=163-55&amp;viewport=-54%2C447%2C1&amp;t=zmSJj8MXjEUqRSp2-1&amp;scaling=scale-down&amp;starting-point-node-id=52%3A2&amp;mode=design" target="_blank" rel="noopener noreferrer"><span><span class="lang-en">App prototype</span><span class="lang-it">Prototipo app</span></span><span class="resource-link-arrow" aria-hidden="true">↗</span></a>
+        <a href="https://www.figma.com/proto/iNOEr9oqZYPQDmFN2AReVG/BB_Landing-page_Template?page-id=0%3A1&amp;type=design&amp;node-id=2-40&amp;viewport=-386%2C279%2C0.5&amp;t=1kpcwLZ820qO5Vld-1&amp;scaling=min-zoom&amp;mode=design" target="_blank" rel="noopener noreferrer"><span><span class="lang-en">Landing page</span><span class="lang-it">Landing page</span></span><span class="resource-link-arrow" aria-hidden="true">↗</span></a>
+        <a href="https://www.figma.com/proto/zPWgiGrjQFfm3LKSHLlKtM/Blockbuster?page-id=0%3A1&amp;type=design&amp;node-id=32-144&amp;viewport=219%2C421%2C0.27&amp;t=juPHNFi8czjd4pW6-1&amp;scaling=scale-down&amp;starting-point-node-id=52%3A2&amp;mode=design" target="_blank" rel="noopener noreferrer"><span><span class="lang-en">App prototype, second flow</span><span class="lang-it">Prototipo app, secondo flusso</span></span><span class="resource-link-arrow" aria-hidden="true">↗</span></a>
+        <a class="resource-pdf-link" href="Blockbuster%20presentazione.pdf" target="_blank" rel="noopener noreferrer"><span><span class="lang-en">Open PDF in a new tab</span><span class="lang-it">Apri il PDF in una nuova scheda</span></span><span class="resource-link-arrow" aria-hidden="true">↗</span></a>
+      </aside>
+    </div>
+  </div>
+</div>
+
 <section class="prev-next"><a href="../nuvole/index.html" class="pn-link"><span class="pn-arrow">&larr;</span> <span class="lang-en">Previous</span><span class="lang-it">Precedente</span></a><a href="../imbookati/index.html" class="pn-link pn-next"><span class="lang-en">Next</span><span class="lang-it">Successivo</span> <span class="pn-arrow">&rarr;</span></a></section>
 
 <footer>
@@ -78,5 +109,46 @@
 </footer>
 
 <script src="../../script.js"></script>
+<script>
+(function(){
+  var modal = document.getElementById('bbPresentationModal');
+  var openBtn = document.getElementById('bbPresentationBtn');
+  if (!modal || !openBtn) return;
+  var closeBtns = modal.querySelectorAll('[data-modal-close]');
+  var iframe = modal.querySelector('iframe[data-src]');
+  var lastFocus = null;
+
+  function openModal(){
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    if (iframe && !iframe.getAttribute('src')) {
+      iframe.setAttribute('src', iframe.getAttribute('data-src'));
+    }
+    var close = modal.querySelector('.resource-modal-close');
+    if (close) close.focus();
+  }
+
+  function closeModal(){
+    modal.hidden = true;
+    document.body.classList.remove('modal-open');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  openBtn.addEventListener('click', openModal);
+  closeBtns.forEach(function(btn){ btn.addEventListener('click', closeModal); });
+  modal.addEventListener('click', function(e){ if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+  modal.addEventListener('keydown', function(e){
+    if (e.key !== 'Tab') return;
+    var focusable = modal.querySelectorAll('a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])');
+    if (!focusable.length) return;
+    var first = focusable[0];
+    var last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+})();
+</script>
 </body>
 </html>
