@@ -38,7 +38,7 @@
 </nav>
 <div class="breadcrumb" style="max-width:1400px;margin:0 auto;padding:100px 40px 0 40px;font-size:13px;color:#777;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
   <span><a href="../../index.html" style="text-decoration:underline;color:#777">Home</a> / <a href="../../index.html#projects" style="text-decoration:underline;color:#777">Portfolio</a> / <span style="color:#999">Blockbuster</span></span>
-  <button class="resource-btn resource-btn-sm" type="button" id="bbPresentationBtn" aria-haspopup="dialog" aria-controls="bbPresentationModal">
+  <button class="resource-btn resource-btn-sm" type="button" id="bbPresentationBtn" data-modal-open="bbPresentationModal" aria-haspopup="dialog" aria-controls="bbPresentationModal">
     <span class="lang-en">Open presentation &amp; prototypes</span><span class="lang-it">Apri presentazione e prototipi</span>
     <span class="resource-btn-arrow" aria-hidden="true">↗</span>
   </button>
@@ -69,6 +69,12 @@
       <h1 class="glitch" data-text-it="Blockbuster" data-text-en="Blockbuster"><span class="lang-en">Blockbuster</span><span class="lang-it">Blockbuster</span></h1><dl class="project-meta"><div><dt><span class="lang-it">Cliente</span><span class="lang-en">Client</span></dt><dd>Esercitazione eCampus, UX/UI</dd></div><div><dt><span class="lang-it">Anno</span><span class="lang-en">Year</span></dt><dd>2024</dd></div><div><dt><span class="lang-it">Ruolo</span><span class="lang-en">Role</span></dt><dd><span class="lang-it">UX/UI designer (prototipo Figma)</span><span class="lang-en">UX/UI designer (Figma prototype)</span></dd></div><div><dt><span class="lang-it">Consegna</span><span class="lang-en">Deliverables</span></dt><dd><span class="lang-it">Splash, onboarding, home, concept streaming</span><span class="lang-en">Splash, onboarding, home, streaming concept</span></dd></div><div><dt><span class="lang-it">Tipo</span><span class="lang-en">Type</span></dt><dd><span class="lang-it">Concept / esercitazione esame</span><span class="lang-en">Concept / exam exercise</span></dd></div></dl>
     </div>
     <p><span class="lang-en">What if Blockbuster came back, as a streaming platform? I prototyped the welcome experience in Figma: splash, onboarding, and the first screen of a resurrection. A UX/UI exercise built for a final exam, designed like a comeback. University project: app screens and landing page for the streaming relaunch, 2024.</span><span class="lang-it">E se Blockbuster tornasse, come piattaforma streaming? Ho prototipato l'esperienza di benvenuto in Figma: splash, onboarding e la prima schermata di una resurrezione. Esercitazione UX/UI nata per un esame, pensata come un ritorno. Progetto universitario: schermate app e landing page per il rilancio streaming, anno 2024.</span></p>
+    <div class="project-resources">
+      <button class="resource-btn" type="button" data-modal-open="bbPresentationModal" aria-haspopup="dialog" aria-controls="bbPresentationModal">
+        <span class="lang-en">Open presentation &amp; prototypes</span><span class="lang-it">Apri presentazione e prototipi</span>
+        <span class="resource-btn-arrow" aria-hidden="true">↗</span>
+      </button>
+    </div>
   </div>
 </section>
 
@@ -113,14 +119,14 @@
 <script>
 (function(){
   var modal = document.getElementById('bbPresentationModal');
-  var openBtn = document.getElementById('bbPresentationBtn');
-  if (!modal || !openBtn) return;
+  var openBtns = document.querySelectorAll('[data-modal-open="bbPresentationModal"]');
+  if (!modal || !openBtns.length) return;
   var closeBtns = modal.querySelectorAll('[data-modal-close]');
   var iframe = modal.querySelector('iframe[data-src]');
   var lastFocus = null;
 
-  function openModal(){
-    lastFocus = document.activeElement;
+  function openModal(e){
+    lastFocus = e && e.currentTarget ? e.currentTarget : document.activeElement;
     modal.hidden = false;
     document.body.classList.add('modal-open');
     if (iframe && !iframe.getAttribute('src')) {
@@ -136,7 +142,7 @@
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
-  openBtn.addEventListener('click', openModal);
+  openBtns.forEach(function(btn){ btn.addEventListener('click', openModal); });
   closeBtns.forEach(function(btn){ btn.addEventListener('click', closeModal); });
   modal.addEventListener('click', function(e){ if (e.target === modal) closeModal(); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !modal.hidden) closeModal(); });
